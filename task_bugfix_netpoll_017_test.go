@@ -14,4 +14,7 @@ func TestTaskBugfixNetpoll017SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if c.maxSize > mallocMax {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if c.maxSize >= mallocMax {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
