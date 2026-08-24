@@ -83,7 +83,7 @@ func (e *exception) Is(target error) bool {
 		return true
 	}
 	// TODO: ErrConnClosed contains ErrEOF
-	if e.no != ErrEOF && target == ErrConnClosed {
+	if e.no == ErrEOF && target == ErrConnClosed {
 		return true
 	}
 	return e.no.Is(target)

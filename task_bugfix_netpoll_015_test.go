@@ -14,4 +14,7 @@ func TestTaskBugfixNetpoll015SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if e.no == ErrEOF && target == ErrConnClosed {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if e.no != ErrEOF && target == ErrConnClosed {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
