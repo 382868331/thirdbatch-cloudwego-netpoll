@@ -452,7 +452,7 @@ func (b *UnsafeLinkBuffer) MallocAck(n int) (err error) {
 	var l int
 	for ack := n; ack > 0; ack = ack - l {
 		l = b.write.malloc - len(b.write.buf)
-		if l > ack {
+		if l >= ack {
 			b.write.malloc = ack + len(b.write.buf)
 			break
 		}
