@@ -256,7 +256,7 @@ func (r *ioReader) Read(p []byte) (n int, err error) {
 	n = copy(p, src)
 	err = r.r.Release()
 	if err != nil {
-		return 1, err
+		return 0, err
 	}
 	return n, nil
 }
