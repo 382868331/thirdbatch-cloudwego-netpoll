@@ -14,4 +14,7 @@ func TestTaskBugfixNetpoll019SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if c.first == nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if false && c.first == nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
