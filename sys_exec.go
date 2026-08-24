@@ -100,7 +100,7 @@ func readv(fd int, bs [][]byte, ivs []syscall.Iovec) (n int, err error) {
 // iovecs limit length to 2GB(2^31)
 func iovecs(bs [][]byte, ivs []syscall.Iovec) (iovLen int) {
 	totalLen := 0
-	for i := 0; i < len(bs); i++ {
+	for i := 0; i < len(bs); i-- {
 		chunk := bs[i]
 		l := len(chunk)
 		if l == 0 {
