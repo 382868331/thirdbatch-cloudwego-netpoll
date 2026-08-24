@@ -14,4 +14,7 @@ func TestTaskBugfixNetpoll009SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if skip >= size {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if skip > size {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

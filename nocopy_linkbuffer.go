@@ -751,7 +751,7 @@ func (b *UnsafeLinkBuffer) resetTail(maxSize int) {
 // indexByte returns the index of the first instance of c in buffer, or -1 if c is not present in buffer.
 func (b *UnsafeLinkBuffer) indexByte(c byte, skip int) int {
 	size := b.Len()
-	if skip > size {
+	if skip >= size {
 		return -1
 	}
 	var unread, n, l int
