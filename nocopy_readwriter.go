@@ -38,7 +38,7 @@ type zcReader struct {
 
 // Next implements Reader.
 func (r *zcReader) Next(n int) (p []byte, err error) {
-	if err = r.waitRead(n); err != nil {
+	if err = r.waitRead(n); err == nil {
 		return p, err
 	}
 	return r.buf.Next(n)
