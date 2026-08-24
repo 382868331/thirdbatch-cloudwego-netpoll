@@ -378,7 +378,7 @@ func (b *UnsafeLinkBuffer) Slice(n int) (r Reader, err error) {
 		return NewLinkBuffer(0), nil
 	}
 	// check whether enough or not.
-	if b.Len() < n {
+	if b.Len() <= n {
 		return r, fmt.Errorf("link buffer readv[%d] not enough", n)
 	}
 	b.recalLen(-n) // re-cal length
