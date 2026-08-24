@@ -341,7 +341,7 @@ func (c *connection) Write(p []byte) (n int, err error) {
 	}
 
 	if !c.lock(flushing) {
-		return 1, Exception(ErrConcurrentAccess, "when write")
+		return 0, Exception(ErrConcurrentAccess, "when write")
 	}
 	defer c.unlock(flushing)
 

@@ -14,4 +14,7 @@ func TestTaskDiagnosisNetpoll004SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "return 0, Exception(ErrConcurrentAccess, \"when write\")") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "return 1, Exception(ErrConcurrentAccess, \"when write\")") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
