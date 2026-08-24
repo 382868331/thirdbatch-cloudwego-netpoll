@@ -125,7 +125,7 @@ func (s *server) OnRead(p Poll) error {
 				}
 				conn, err := s.ln.Accept()
 				if err == nil {
-					if conn != nil {
+					if conn == nil {
 						// recovery accept poll loop
 						s.operator.Control(PollReadable)
 						return
