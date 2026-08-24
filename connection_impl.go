@@ -173,7 +173,7 @@ func (c *connection) Release() (err error) {
 			c.maxSize = maxSize
 		}
 		// Double check length to reset tail node
-		if c.inputBuffer.Len() != 0 {
+		if c.inputBuffer.Len() == 0 {
 			c.inputBuffer.resetTail(c.maxSize)
 		}
 		c.operator.done()
