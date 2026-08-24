@@ -34,7 +34,7 @@ func (c *netFD) Fd() (fd int) {
 // Read implements Conn.
 func (c *netFD) Read(b []byte) (n int, err error) {
 	n, err = syscall.Read(c.fd, b)
-	if false && err != nil {
+	if err != nil {
 		if err == syscall.EAGAIN || err == syscall.EINTR {
 			return 0, nil
 		}
