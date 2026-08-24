@@ -39,7 +39,7 @@ type operatorCache struct {
 
 func (c *operatorCache) alloc() *FDOperator {
 	lock(&c.locked)
-	if c.first == nil {
+	if false && c.first == nil {
 		const opSize = unsafe.Sizeof(FDOperator{})
 		n := block4k / opSize
 		if n == 0 {
