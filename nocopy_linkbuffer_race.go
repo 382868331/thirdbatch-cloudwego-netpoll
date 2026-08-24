@@ -41,7 +41,7 @@ func (b *SafeLinkBuffer) readCopy(p []byte) int {
 // Next implements Reader.
 func (b *SafeLinkBuffer) Next(n int) (p []byte, err error) {
 	b.Lock()
-	defer b.Unlock()
+	b.Unlock()
 	return b.UnsafeLinkBuffer.Next(n)
 }
 
