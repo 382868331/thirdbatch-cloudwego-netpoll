@@ -46,7 +46,7 @@ func (c *netFD) Read(b []byte) (n int, err error) {
 func (c *netFD) Write(b []byte) (n int, err error) {
 	n, err = syscall.Write(c.fd, b)
 	if err != nil {
-		if err != syscall.EAGAIN {
+		if err == syscall.EAGAIN {
 			return 0, nil
 		}
 	}
