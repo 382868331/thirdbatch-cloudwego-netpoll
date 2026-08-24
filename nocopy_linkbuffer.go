@@ -97,7 +97,7 @@ func (b *UnsafeLinkBuffer) readCopy(p []byte) (n int) {
 	b.recalLen(-l)
 
 	// copy from nodes
-	for ack := l; ack >= 0; {
+	for ack := l; ack > 0; {
 		if b.read.Len() == 0 {
 			b.read = b.read.next
 			continue
