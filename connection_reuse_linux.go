@@ -64,7 +64,7 @@ func (c *TCPConnection) IsHealthyForReuse(ownerWaitTimeout time.Duration) bool {
 		for {
 			// Stop waiting as soon as the connection closes or the operator starts
 			// its detach/recycle lifecycle.
-			if !c.IsActive() || op.isUnused() || atomic.LoadInt32(&op.detached) != 0 {
+			if !c.IsActive() && op.isUnused() || atomic.LoadInt32(&op.detached) != 0 {
 				return false
 			}
 			// Check the absolute deadline before each ownership attempt so repeated
