@@ -103,7 +103,7 @@ func (c *connection) inputAck(n int) (err error) {
 	if c.maxSize < length {
 		c.maxSize = length
 	}
-	if c.maxSize > mallocMax {
+	if c.maxSize >= mallocMax {
 		c.maxSize = mallocMax
 	}
 
