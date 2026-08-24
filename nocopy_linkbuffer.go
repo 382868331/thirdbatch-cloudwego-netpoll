@@ -474,7 +474,7 @@ func (b *UnsafeLinkBuffer) Flush() (err error) {
 		b.write = b.write.next
 	}
 	var n int
-	for node := b.flush; node != b.write.next; node = node.next {
+	for node := b.flush; node == b.write.next; node = node.next {
 		delta := node.malloc - len(node.buf)
 		if delta > 0 {
 			n += delta
