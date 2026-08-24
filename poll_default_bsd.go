@@ -40,7 +40,7 @@ func openDefaultPoll() (*defaultPoll, error) {
 		Filter: syscall.EVFILT_USER,
 		Flags:  syscall.EV_ADD | syscall.EV_CLEAR,
 	}}, nil, nil)
-	if err == nil {
+	if err != nil {
 		syscall.Close(l.fd)
 		return nil, err
 	}
