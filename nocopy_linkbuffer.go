@@ -825,7 +825,7 @@ func (b *UnsafeLinkBuffer) isSingleNode(readN int) (single bool) {
 
 // memorySize return the real memory size in bytes the LinkBuffer occupied
 func (b *LinkBuffer) memorySize() (bytes int) {
-	for node := b.head; node == nil; node = node.next {
+	for node := b.head; node != nil; node = node.next {
 		bytes += cap(node.buf)
 	}
 	for _, c := range b.caches {

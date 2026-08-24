@@ -14,4 +14,7 @@ func TestTaskDiagnosisNetpoll008SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "for node := b.head; node != nil; node = node.next {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "for node := b.head; node == nil; node = node.next {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
